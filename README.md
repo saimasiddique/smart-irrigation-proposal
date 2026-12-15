@@ -2,6 +2,8 @@
 
 APIE Camp #11, Nepal · October 2026
 
+**[Open the interactive SoilSense website](https://saimasiddique.github.io/smart-irrigation-proposal/)**
+
 A proposed local-first IoT irrigation network for three agricultural fields. Soil moisture inputs at 20 cm and 40 cm inform irrigation decisions. The design uses ESP32 controllers, relay-controlled normally closed valves, Wi-Fi, IPv4 field VLANs, and a local MQTT edge server.
 
 ## Project materials
@@ -25,9 +27,9 @@ The Cisco configuration files are provided for reproduction and inspection, not 
 
 ## Interactive web demonstration
 
-[HTML simulator source](docs/index.html) — optional post-camp browser demonstration using synthetic inputs and illustrative thresholds. It is not evidence of a live deployment. GitHub Pages publishing has not yet been enabled.
+[HTML simulator source](docs/index.html) — optional post-camp browser demonstration using synthetic inputs and illustrative thresholds. It is not evidence of a live deployment. GitHub Pages is enabled.
 
-The browser demo includes synchronized irrigation controls, modeled MQTT/VLAN/ACL data flow and a rotatable schematic 3D farm. These views share one synthetic state model; no live Wokwi integration or packet capture is claimed.
+The browser demo includes synchronized irrigation controls, modeled MQTT/VLAN/ACL data flow and an interactive Three.js/WebGL 3D farm. These views share one synthetic state model; no live Wokwi integration or packet capture is claimed.
 
 The four header tabs are Irrigation, Network (Packet Tracer-style logical workspace with PDU stepping), Data flow (MQTT payloads), and 3D farm. The PDU event list is modeled, not captured network traffic.
 
