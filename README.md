@@ -30,3 +30,5 @@ The Cisco configuration files are provided for reproduction and inspection, not 
 The browser demo includes synchronized irrigation controls, modeled MQTT/VLAN/ACL data flow and a rotatable schematic 3D farm. These views share one synthetic state model; no live Wokwi integration or packet capture is claimed.
 
 The four header tabs are Irrigation, Network (Packet Tracer-style logical workspace with PDU stepping), Data flow (MQTT payloads), and 3D farm. The PDU event list is modeled, not captured network traffic.
+
+The 3D farm includes a guided repeating 36-second demonstration of moisture sampling, modeled MQTT, valve actuation, pump and drip irrigation, and moisture recovery. Manual control remains available. The guided cycle is illustrative and not a physical water-flow measurement.

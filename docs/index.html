@@ -6,7 +6,7 @@
 :root{color-scheme:light}body{max-width:1320px}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d59b42;outline-offset:3px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 12px}.tabs button[aria-selected=true]{background:#12493e;color:white}.panel{background:#fff;border:1px solid #d0dbd4;border-radius:16px;padding:clamp(12px,2vw,24px);margin:16px 0}.panel[hidden],main[hidden]{display:none!important}.panel h2{margin-bottom:8px}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}.metric{border:1px solid #d0dbd4;border-radius:10px;padding:12px}.metric strong{display:block;font-size:23px}.muted{color:#45645c;font-size:13px}.diagram{width:100%;height:auto;display:block;background:#f4f8f4;border-radius:12px}.diagram text{font-family:system-ui;fill:#173d34}.packet{fill:#087cb7;stroke:white;stroke-width:2}.packet-return{fill:#da8b19;stroke:white;stroke-width:2}.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}.stages div{padding:12px;border:1px solid #d0dbd4;border-radius:10px}.stages strong{display:block}pre{background:#103f36;color:#d5f6e8;padding:14px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 monospace}.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}select{font:inherit;padding:8px;border:1px solid #adbfb5;border-radius:8px;background:white;color:#153a32}.farm-wrap{position:relative;min-height:360px;border-radius:12px;background:linear-gradient(#deeff1,#e9f2df);overflow:hidden}.farm-wrap canvas{width:100%;height:clamp(360px,55vw,610px);display:block;touch-action:none;cursor:grab}.farm-wrap canvas:active{cursor:grabbing}.farm-overlay{position:absolute;top:12px;left:12px;pointer-events:none;background:#fffffff0;padding:8px 12px;border-radius:8px;font-size:12px}.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;margin-top:10px}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}.notice{border-left:3px solid #d59b42;padding-left:12px}.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px}.quick label{margin:0}.quick input{width:55%}button:disabled{opacity:.5;cursor:not-allowed}@media(prefers-reduced-motion:reduce){.packet,.packet-return{display:none}}
 
 header{position:sticky;top:0;background:#f3f4ecf5;z-index:10;padding:12px 0;backdrop-filter:blur(8px)}header .tabs{margin:0;flex-basis:100%;border-bottom:1px solid #c9d6cd;padding-bottom:8px}header .tabs button{flex:1;min-width:90px;border-radius:7px}.pt-tag{font-size:12px;background:#dcece2;padding:6px 10px;border-radius:6px;font-weight:700}.pt-toolbar{display:flex;gap:8px;flex-wrap:wrap;padding:10px;background:#e4ede7;border-radius:8px}.pt-toolbar label{margin:0;gap:5px}.pt-toolbar button{font-size:12px}.pt-work{display:grid;grid-template-columns:minmax(0,3fr) minmax(200px,1fr);gap:10px;margin-top:12px}.pt-work svg{width:100%;background:#f8faf8;border:1px solid #c7d4cb;border-radius:8px;background-image:radial-gradient(#d0dcd3 1px,transparent 1px);background-size:15px 15px}.pt-work aside{min-width:0}.pt-work pre{font-size:11px;min-height:100px;margin:6px 0}.pt-work h3{font-size:14px;margin:8px 0}.pt-node{cursor:pointer}.pt-node:hover rect,.pt-node:focus rect{stroke:#d59b42;stroke-width:3}.pt-table{overflow:auto;max-height:240px}.pt-table table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}.pt-table th,.pt-table td{padding:8px;border-bottom:1px solid #d0dbd4}.pt-table tbody tr{cursor:pointer}.pt-table tbody tr:hover{background:#e5eee8}.pt-table th{background:#e4ede7;position:sticky;top:0}@media(max-width:780px){.pt-work{grid-template-columns:1fr}header{position:static}.pt-toolbar label{flex-wrap:wrap}}
-</style>
+.story{background:#103f36;color:white;border-radius:12px;padding:16px;margin:12px 0}.story h3{margin:4px 0;font-size:21px}.story p{color:#d5f6e8;margin:4px 0 12px}.story-progress{height:5px;background:#ffffff35;border-radius:8px;overflow:hidden}.story-progress span{display:block;height:100%;background:#6bd0e6;width:0%}.story-steps{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-bottom:12px}.story-steps div{padding:8px 4px;text-align:center;border:1px solid #cad8ce;border-radius:7px;font-size:11px}.story-steps .current{background:#d5ece2;border-color:#398d6a;font-weight:700}@media(max-width:650px){.story-steps{grid-template-columns:repeat(3,1fr)}}.farm-wrap{background:linear-gradient(#c9e7f4 0%,#eaf3df 75%)}.farm-overlay{font-weight:700}</style>
 <header><b>SoilSense　/　FIELD LAB</b><small>OFFLINE SIMULATION　 ·　 NO HARDWARE</small><div class="tabs" role="tablist" aria-label="Simulation modes"><button id="tab-irrigation" role="tab" aria-selected="true" aria-controls="irrigation-view">Irrigation</button><button id="tab-network" role="tab" aria-selected="false" aria-controls="network-view">Network</button><button id="tab-data" role="tab" aria-selected="false" aria-controls="data-view">Data flow</button><button id="tab-farm" role="tab" aria-selected="false" aria-controls="farm-view">3D farm</button></div></header>
 <h1>Smart irrigation</h1><p>Interactive reference simulation inspired by APIE Camp #11. Synthetic inputs and illustrative control rules; no live hardware, network or cloud connection.</p>
 <div class="row"><span>Adjust moisture at both depths to see each valve respond.</span><strong id="stats"></strong></div>
@@ -36,10 +36,10 @@ header{position:sticky;top:0;background:#f3f4ecf5;z-index:10;padding:12px 0;back
 <div class="controls"><label for="packet-test">Inspect packet type</label><select id="packet-test"><option value="mqtt">Field → edge · MQTT 1883</option><option value="icmp">Field → edge · ICMP echo</option><option value="cross">Field → another field · ICMP</option><option value="mgmt">Field → management PC · ICMP</option></select><button id="send-test">Evaluate packet</button></div><pre id="packet-inspect" aria-live="polite"></pre><h3>Example MQTT message</h3><pre id="mqtt-payload"></pre><p class="notice muted">Packet paths, ACL outcomes and MQTT messages are illustrative models based on the saved Cisco design, not real packet captures. An ACL permitting port 1883 does not establish that a broker is running.</p>
 </section>
 <section class="panel" id="farm-view" role="tabpanel" aria-labelledby="tab-farm" hidden>
-<h2>Explore the farm in 3D</h2><p>Drag the farm to orbit, scroll to zoom, and adjust the shared sensor controls. Blue water droplets indicate modeled open valves. The farm is a schematic, not a surveyed site.</p>
-<div class="farm-wrap"><canvas id="farm-canvas" aria-label="Interactive 3D schematic of three fields, each with two irrigation zones, sensors, valves and access points"></canvas><div class="farm-overlay">DRAG TO ORBIT · SCROLL TO ZOOM</div></div>
+<h2>From dry soil to automatic irrigation</h2><p>Watch the entire farm operate in a repeating, accelerated demonstration. Follow the sensor readings, wireless telemetry, edge decision, pump, valve and drip lines. Switch to manual mode to experiment with your own readings.</p><div class="controls"><button id="farm-tour" aria-pressed="true">Pause guided loop</button><button id="farm-restart">Restart loop</button><button id="farm-manual">Manual control</button><button id="farm-camera" aria-pressed="true">Auto camera on</button></div><div id="farm-story" class="story"><div><small id="story-step">01 / 06</small><h3 id="story-title">Dry soil detected</h3><p id="story-text"></p></div><div class="story-progress"><span id="story-bar"></span></div></div><div class="story-steps" id="story-steps"></div>
+<div class="farm-wrap"><canvas id="farm-canvas" aria-label="Interactive 3D schematic of three fields, each with two irrigation zones, sensors, valves and access points"></canvas><div class="farm-overlay">GUIDED FARM SIMULATION · DRAG TO ORBIT</div></div>
 <div class="controls"><button id="orbit-left" aria-label="Rotate farm left">Rotate left</button><button id="orbit-right" aria-label="Rotate farm right">Rotate right</button><button id="farm-reset">Reset view</button><button id="zoom-in">Zoom +</button><button id="zoom-out">Zoom −</button></div>
-<div class="legend"><span><i class="dot" style="background:#228a51"></i>Crop rows</span><span><i class="dot" style="background:#1689cf"></i>Water flow / open valve</span><span><i class="dot" style="background:#d59b42"></i>Sensor station</span><span><i class="dot" style="background:#526e83"></i>Network device / pipe</span></div><div id="farm-status" class="metrics"></div><p class="muted">Two zones per field; each has a paired 20 cm and 40 cm virtual reading. One ESP32 and one access point per field. Water flow is an animation of valve state, not a hydraulic calculation.</p>
+<div class="legend"><span><i class="dot" style="background:#228a51"></i>Crop rows</span><span><i class="dot" style="background:#1689cf"></i>Water flow / open valve</span><span><i class="dot" style="background:#d59b42"></i>Sensor station</span><span><i class="dot" style="background:#526e83"></i>Network device / pipe</span></div><div id="farm-status" class="metrics"></div><p class="muted">Two zones per field; each has a paired 20 cm and 40 cm virtual reading. One ESP32 and one access point per field. The guided loop accelerates synthetic moisture changes; pump, water and packet animations are conceptual, not hydraulic calculations or live packet captures.</p>
 </section><footer><b>VALVE EVENTS　/　LATEST FIRST</b><div id="log"></div></footer>
 <details open><summary>How decisions work</summary>Camp replay pauses at a cold start. It uses the reported means at both depths. Reference states are transcribed from earlier project notes and have not been independently reverified. Field 3A starts closed here because its 31.5% mean falls in the hold band. Each zone uses the mean of its 20 cm and 40 cm probes. At 30% or below it opens. At 45% or above it closes. Between thresholds it keeps its prior state. Rain closes all reporting zones. Disconnect a field to test the 12-second telemetry timeout. After 60 seconds of continuous watering the valve locks until the mean reaches 45% with rain hold off. These are illustrative settings. Slider values are synthetic and stay fixed until changed.</details>
 <script>
@@ -152,9 +152,60 @@ for(const ev of ["pointerup","pointercancel","lostpointercapture"])canvas.addEve
 canvas.addEventListener("wheel",e=>{e.preventDefault();zoom=Math.max(.6,Math.min(1.8,zoom*Math.exp(-e.deltaY*.001)))},{passive:false});
 $("orbit-left").onclick=()=>angle-=.3;$("orbit-right").onclick=()=>angle+=.3;
 $("farm-reset").onclick=()=>{angle=-.57;tilt=.76;zoom=1};$("zoom-in").onclick=()=>zoom=Math.min(1.8,zoom*1.15);$("zoom-out").onclick=()=>zoom=Math.max(.6,zoom/1.15);
+
+const farmStages=[
+ ["Dry soil detected","The two virtual probes in Field 1, Zone A report low moisture. The controller will use their mean."],
+ ["Sensor data transmitted","The ESP32 publishes the two readings through AP-01, SW1 and R1 to the local edge broker."],
+ ["Edge decision and valve command","The low reading crosses the illustrative start threshold. EDGE-01 returns OPEN over MQTT."],
+ ["Pump and drip irrigation","The pump supplies the open branch. Water moves along the main pipe, through the valve and into crop rows."],
+ ["Moisture recovery","The illustrated soil moisture rises as irrigation continues. When the mean reaches 45%, the valve closes."],
+ ["Water conserved / monitoring resumes","The closed valve stops the branch flow. The system continues monitoring; the loop resets to illustrate another dry-soil episode."]
+];
+let tourMode=true,tourRunning=true,tourCamera=true,tourElapsed=0,tourLast=null,tourPhase=-1,tourSample=-1;
+$("story-steps").innerHTML=farmStages.map((s,i)=>'<div id="story-s'+i+'">'+(i+1)+' · '+s[0]+'</div>').join("");
+function farmTourLabels(){
+ $("farm-tour").textContent=tourRunning?"Pause guided loop":"Play guided loop";$("farm-tour").setAttribute("aria-pressed",String(tourRunning));$("farm-camera").textContent=tourCamera?"Auto camera on":"Auto camera off";$("farm-camera").setAttribute("aria-pressed",String(tourCamera));
+}
+$("farm-tour").onclick=()=>{tourMode=true;tourRunning=!tourRunning;tourLast=null;farmTourLabels()};
+$("farm-restart").onclick=()=>{tourMode=true;tourRunning=true;tourElapsed=0;tourLast=null;tourPhase=-1;tourSample=-1;farmTourLabels()};
+$("farm-manual").onclick=()=>{tourMode=false;tourRunning=false;tourLast=null;farmTourLabels();$("story-title").textContent="Manual farm control";$("story-text").textContent="Use the moisture sliders, rainfall and field connection controls to observe the shared simulation.";};
+$("farm-camera").onclick=()=>{tourCamera=!tourCamera;farmTourLabels()};
+canvas.addEventListener("pointerdown",()=>{tourCamera=false;farmTourLabels()});
+for(const id of ["quick20","quick40","quick-disconnect","wan","rain","camp","reset"]){$(id).addEventListener(id.startsWith("quick")&&id!=="quick-disconnect"?"input":"click",()=>{if(activeView==="farm"&&tourMode){tourMode=false;tourRunning=false;farmTourLabels();$("story-title").textContent="Manual farm control";$("story-text").textContent="Your inputs now control the shared model."}},true)}
+function tourUpdate(ms){
+ if(!tourMode){tourLast=null;return}
+ if(tourLast===null)tourLast=ms;
+ if(tourRunning&&playing)tourElapsed=(tourElapsed+Math.min(ms-tourLast,100))/1;
+ tourLast=ms;
+ const sec=(tourElapsed/1000)%36,phase=Math.min(5,Math.floor(sec/6));
+ if(tourCamera&&tourRunning&&playing&&!drag)angle=-.57+Math.sin(tourElapsed*.00025)*.34;
+ $("story-bar").style.width=(sec/36*100)+"%";
+ if(phase!==tourPhase){
+ tourPhase=phase;$("story-step").textContent="0"+(phase+1)+" / 06";$("story-title").textContent=farmStages[phase][0];$("story-text").textContent=farmStages[phase][1];
+ for(let i=0;i<6;i++)$("story-s"+i).className=i===phase?"current":"";
+ }
+ const sample=Math.floor(tourElapsed/250);
+ if(sample===tourSample||!tourRunning||!playing)return;tourSample=sample;
+ // The guided sequence changes only synthetic inputs; all valve decisions still use draw().
+ focusField=0;focusZone=0;$("focus-field").value="0";$("focus-zone").value="0";
+ if(rain){rain=false;$("rain").setAttribute("aria-pressed","false")}
+ if(offline[0]){offline[0]=false;$("b0").textContent="Disconnect";$("b0").setAttribute("aria-pressed","false")}
+ // Maintain wet background zones for an easy-to-follow single-branch example.
+ for(let k=1;k<6;k++)for(let d=0;d<2;d++)$("p"+k+d).value=55+(k%3)*5;
+ // During the sensing and transport scenes the reading approaches the dry threshold.
+ // The OPEN threshold is crossed in scene 3, then the wet reading rises in scene 5.
+ let a,b;
+ if(phase===0){a=34;b=36}
+ else if(phase===1){a=31;b=33}
+ else if(phase===2||phase===3){a=22;b=28}
+ else if(phase===4){let q=(sec-24)/6;a=22+35*q;b=28+32*q}
+ else{a=57;b=60}
+ if(phase===0&&zones[0].lock){zones[0].lock=false;zones[0].open=false}
+ $("p00").value=a;$("p01").value=b;draw();
+}
 function renderFarm(ms){
  requestAnimationFrame(renderFarm);
- if(activeView!=="farm"||!ctx)return;
+ if(activeView!=="farm"||!ctx){tourLast=null;return;}tourUpdate(ms);
  let w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
  let dpr=Math.min(devicePixelRatio||1,2);if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)}
  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
@@ -166,27 +217,44 @@ function renderFarm(ms){
  const line=(a,b,color,width=2)=>{let depth=(rot(a[0],a[2])[1]+rot(b[0],b[2])[1])/2;shapes.push({depth,run:()=>{ctx.beginPath();ctx.moveTo(...project(...a));ctx.lineTo(...project(...b));ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap="round";ctx.stroke()}})};
  const box=(x,y,z,dx,dy,dz,col)=>{let p=[[x,y,z],[x+dx,y,z],[x+dx,y,z+dz],[x,y,z+dz],[x,y+dy,z],[x+dx,y+dy,z],[x+dx,y+dy,z+dz],[x,y+dy,z+dz]];for(const face of [[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7],[4,5,6,7]])poly(face.map(i=>p[i]),col,"#00000020")};
  const label=(x,y,z,txt,col="#173d34")=>{let q=project(x,y,z);shapes.push({depth:999,run:()=>{ctx.font="600 "+Math.max(10,Math.min(14,s*.65))+"px system-ui";ctx.textAlign="center";let tw=ctx.measureText(txt).width;ctx.fillStyle="#fffffff0";ctx.fillRect(q[0]-tw/2-5,q[1]-15,tw+10,19);ctx.fillStyle=col;ctx.fillText(txt,q[0],q[1]-1)}})};
- poly([[-18,-.2,-10],[18,-.2,-10],[18,-.2,11],[-18,-.2,11]],"#a8bd88");
+ poly([[-18,-.2,-11],[18,-.2,-11],[18,-.2,11],[-18,-.2,11]],"#a8bd88");
+ // Physical supply and pump, distinct from the data network.
+ const pumpOn=zones.some(v=>v.open);
+ box(-17,0,8,2.7,1.7,2.1,"#4995b5");box(-16.6,1.7,8.3,1.9,.12,1.5,"#8ad2e8");
+ box(-13.5,0,8.5,1.4,.75,1.1,pumpOn?"#1689cf":"#647b87");
+ label(-15.6,2.4,9,"WATER TANK");label(-12.8,1.5,9,pumpOn?"PUMP ON":"PUMP OFF");
+ line([-14.3,.25,9],[-13.5,.25,9],"#526e83",4);line([-12.1,.25,9],[13.8,.25,9],pumpOn?"#1689cf":"#526e83",5);
+ const motion=playing&&(!tourMode||tourRunning)?ms:tourElapsed;
+ function flow(a,b,color,count=7){for(let p=0;p<count;p++){let q=(motion*.00035+p/count)%1,xyz=a.map((v,i)=>v+(b[i]-v)*q),pos=project(...xyz);shapes.push({depth:998,run:()=>{ctx.fillStyle=color;ctx.beginPath();ctx.arc(pos[0],pos[1],Math.max(2,s*.12),0,Math.PI*2);ctx.fill()}})}}
+ if(pumpOn)flow([-12.1,.35,9],[13.8,.35,9],"#a6efff",14);
+
  for(let i=0;i<3;i++){
  let x=-15+i*10.5;
+ const fieldOn=zones.slice(i*2,i*2+2).some(v=>v.open);
+ line([x+.32,.15,9],[x+.32,.15,-4.85],fieldOn?"#1689cf":"#526e83",3);
+ if(fieldOn)flow([x+.32,.25,9],[x+.32,.25,-4.85],"#a6efff",8);
  box(x-.3,-.13,-5.4,9.5,.12,13.1,"#d0bd94");
  for(let j=0;j<2;j++){
  let z=-5+j*6.5,k=i*2+j,v=zones[k];if(!v)continue;
  let avg=(+$("p"+k+"0").value+ +$("p"+k+"1").value)/2;
  let soil=avg>=45?"#79543e":avg<=30?"#c89b62":"#a57b50";
  poly([[x,0,z],[x+8.8,0,z],[x+8.8,0,z+5.9],[x,0,z+5.9]],soil,i===focusField&&j===focusZone?"#ffe492":"#9a7855");
- for(let row=0;row<5;row++){let zz=z+.65+row*1.05;line([x+.55,.08,zz],[x+8.2,.08,zz],"#586d50",Math.max(1,s*.12));for(let col=0;col<7;col++){let xx=x+.8+col*1.1;box(xx,0,zz-.15,.34,.48,.34,"#268747");}}
+ for(let row=0;row<5;row++){let zz=z+.65+row*1.05;line([x+.32,.12,zz],[x+8.2,.12,zz],v.open?"#298cb1":"#586d50",Math.max(1,s*.12));if(v.open)flow([x+.4,.2,zz],[x+8.2,.2,zz],"#65cfff",5);for(let col=0;col<7;col++){let xx=x+.8+col*1.1;box(xx,0,zz-.15,.34,.48,.34,"#268747");}}
  line([x+.32,.12,z+.15],[x+.32,.12,z+5.6],v.open?"#1689cf":"#526e83",Math.max(2,s*.2));
  box(x+.15,.1,z+.1,.55,.38,.55,v.open?"#1689cf":"#526e83");
  box(x+7.4,0,z+4.7,.22,.95,.22,"#d59b42");box(x+7.85,0,z+4.7,.22,.64,.22,"#d59b42");
- label(x+4.4,.7,z+.45,"F"+(i+1)+" · "+(j?"B":"A")+" · "+(v.open?"OPEN":"CLOSED"),v.open?"#087cb7":"#173d34");
- if(v.open)for(let p=0;p<10;p++){let q=((playing?ms*.00045:t*.4)+p/10)%1,xx=x+.5+q*7.5,zz=z+.5+(p%5)*1.05;let a=project(xx,.35,zz);shapes.push({depth:rot(xx,zz)[1]+.1,run:()=>{ctx.fillStyle="#48c5ff";ctx.beginPath();ctx.arc(a[0],a[1],Math.max(2,s*.11),0,Math.PI*2);ctx.fill()}})}
+ label(x+4.4,.7,z+.45,"F"+(i+1)+" · "+(j?"B":"A")+" · "+(v.open?"OPEN":"CLOSED")+" · "+avg.toFixed(0)+"%",v.open?"#087cb7":"#173d34");
+ if(i===focusField&&j===focusZone){label(x+7.7,1.65,z+4.7,"20 / 40 cm probes");if(!offline[i]){line([x+7.5,1,z+4.7],[x+3.7,.7,-6.5],"#d59b42",1.5);if(!tourMode||tourPhase===1||tourPhase===2)flow([x+7.5,1,z+4.7],[x+3.7,.7,-6.5],"#efb94f",5)}}
+ if(v.open)for(let p=0;p<10;p++){let q=((motion*.00045)+p/10)%1,xx=x+.5+q*7.5,zz=z+.5+(p%5)*1.05;let a=project(xx,.35,zz);shapes.push({depth:rot(xx,zz)[1]+.1,run:()=>{ctx.fillStyle="#48c5ff";ctx.beginPath();ctx.arc(a[0],a[1],Math.max(2,s*.11),0,Math.PI*2);ctx.fill()}})}
  }
  box(x+3,0,-7.1,1.4,.65,1.1,"#496b83");box(x+4.9,0,-7.2,.22,2.3,.22,"#647b87");box(x+4.5,2.3,-7.5,1,.4,.85,offline[i]?"#b95046":"#647b87");label(x+4.4,3,-7.2,"AP-"+(i+1)+" / ESP32");
  line([x+4,0,-7.3],[x+4,0,-8.7],offline[i]?"#b95046":"#526e83",2);
  line([x+4,0,-8.7],[0,0,-8.7],"#526e83",2);
+ if(!offline[i]&&(!tourMode||i===0&&(tourPhase===1||tourPhase===2))){line([x+4.8,2.4,-7.2],[0,1.2,-9],"#d59b42",1);flow([x+4.8,2.4,-7.2],[0,1.2,-9],"#efb94f",5);if(!tourMode||tourPhase===2)flow([0,1.5,-9],[x+4.8,2.4,-7.2],"#41b8e6",5)}
  }
  box(-2,0,-10,4,1.7,1.8,"#526e83");label(0,2.3,-9,"EDGE-01 / R1 / SW1");
+ if(tourMode&&tourPhase===2)label(0,3.5,-9,"MQTT: OPEN valve A","#087cb7");
+ if(tourMode&&tourPhase===5)label(0,3.5,-9,"MQTT: CLOSE valve A","#173d34");
  shapes.sort((a,b)=>a.depth-b.depth).forEach(o=>o.run());
 }
 
