@@ -6,7 +6,7 @@ A proposed local-first IoT irrigation network for three agricultural fields. Soi
 
 ## Project materials
 
-- [One-field Wokwi simulation](https://wokwi.com/projects/479985728567331841) — the shared simulation link.
+- [One-field Wokwi simulation](https://wokwi.com/projects/479985728567331841) — simulation link.
 - [Wokwi reference files](wokwi/) — reconstructed source for the one-field simulation; not asserted to be the original camp firmware.
 - [Cisco IOS network configuration](network-simulation/) — post-camp NetPilot-based reconstruction, with router and switch configuration, endpoint settings, addressing and cabling.
 - [Network topology](network-simulation/topology/diagram.md).
