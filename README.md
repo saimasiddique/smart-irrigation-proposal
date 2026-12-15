@@ -26,3 +26,5 @@ The Cisco configuration files are provided for reproduction and inspection, not 
 ## Interactive web demonstration
 
 [HTML simulator source](docs/index.html) — optional post-camp browser demonstration using synthetic inputs and illustrative thresholds. It is not evidence of a live deployment. GitHub Pages publishing has not yet been enabled.
+
+The browser demo includes synchronized irrigation controls, modeled MQTT/VLAN/ACL data flow and a rotatable schematic 3D farm. These views share one synthetic state model; no live Wokwi integration or packet capture is claimed.

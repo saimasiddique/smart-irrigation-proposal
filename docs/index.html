@@ -2,12 +2,37 @@
 <title>SoilSense · Irrigation simulator</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1160px;padding:3vw;background:#f3f4ec;color:#153a32;font:15px/1.45 system-ui}header,nav,.row,label{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #aec3b8;padding-bottom:16px}b,small{letter-spacing:.09em;font-weight:650;font-size:12px}h1{font:normal clamp(32px,4vw,54px) Georgia;margin:16px 0 6px}button{background:#fff;color:inherit;border:1px solid #adbfb5;padding:10px 15px;border-radius:9px;cursor:pointer;font-weight:600}button[aria-pressed=true],#run{background:#12493e;color:white}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(295px,100%),1fr));gap:16px;margin:20px 0}article{padding:20px;background:white;border-radius:16px;border:1px solid #d0dbd4}h2{margin:0;font:26px Georgia}section{border-top:1px solid #d8dfd9;margin-top:15px;padding-top:15px}label{margin:10px auto;flex-wrap:nowrap;font-size:13px}input[type=range]{width:51%;accent-color:#168174}output{min-width:48px;text-align:right}em{font:600 12px system-ui;border-radius:14px;background:#efeee7;padding:5px 11px}.on{background:#b9f0df;color:#005a47}p,summary{color:#45645c}nav{margin-top:20px;justify-content:start}footer{background:#103f36;color:white;padding:18px;border-radius:14px}#log{font:13px/1.65 monospace;white-space:pre-wrap;margin-top:8px;color:#c3ecdb}summary{cursor:pointer;margin:18px 0}article button{font-size:12px;padding:6px 9px}strong{font-variant-numeric:tabular-nums}
+
+:root{color-scheme:light}body{max-width:1320px}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d59b42;outline-offset:3px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 12px}.tabs button[aria-selected=true]{background:#12493e;color:white}.panel{background:#fff;border:1px solid #d0dbd4;border-radius:16px;padding:clamp(12px,2vw,24px);margin:16px 0}.panel[hidden],main[hidden]{display:none!important}.panel h2{margin-bottom:8px}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}.metric{border:1px solid #d0dbd4;border-radius:10px;padding:12px}.metric strong{display:block;font-size:23px}.muted{color:#45645c;font-size:13px}.diagram{width:100%;height:auto;display:block;background:#f4f8f4;border-radius:12px}.diagram text{font-family:system-ui;fill:#173d34}.packet{fill:#087cb7;stroke:white;stroke-width:2}.packet-return{fill:#da8b19;stroke:white;stroke-width:2}.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}.stages div{padding:12px;border:1px solid #d0dbd4;border-radius:10px}.stages strong{display:block}pre{background:#103f36;color:#d5f6e8;padding:14px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 monospace}.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}select{font:inherit;padding:8px;border:1px solid #adbfb5;border-radius:8px;background:white;color:#153a32}.farm-wrap{position:relative;min-height:360px;border-radius:12px;background:linear-gradient(#deeff1,#e9f2df);overflow:hidden}.farm-wrap canvas{width:100%;height:clamp(360px,55vw,610px);display:block;touch-action:none;cursor:grab}.farm-wrap canvas:active{cursor:grabbing}.farm-overlay{position:absolute;top:12px;left:12px;pointer-events:none;background:#fffffff0;padding:8px 12px;border-radius:8px;font-size:12px}.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;margin-top:10px}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}.notice{border-left:3px solid #d59b42;padding-left:12px}.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px}.quick label{margin:0}.quick input{width:55%}button:disabled{opacity:.5;cursor:not-allowed}@media(prefers-reduced-motion:reduce){.packet,.packet-return{display:none}}
 </style>
 <header><b>SoilSense　/　FIELD LAB</b><small>OFFLINE SIMULATION　 ·　 NO HARDWARE</small></header>
 <h1>Smart irrigation</h1><p>Interactive reference simulation inspired by APIE Camp #11. Synthetic inputs and illustrative control rules; no live hardware, network or cloud connection.</p>
 <div class="row"><span>Adjust moisture at both depths to see each valve respond.</span><strong id="stats"></strong></div>
 <nav><button id="run">Pause</button><button id="rain" aria-pressed="false">Rain hold</button><button id="camp" aria-pressed="false">Camp replay</button><button id="reset">Reset demo</button><span id="clock"></span></nav>
-<main></main><footer><b>VALVE EVENTS　/　LATEST FIRST</b><div id="log"></div></footer>
+
+<div class="tabs" role="tablist" aria-label="Simulation modes"><button id="tab-irrigation" role="tab" aria-selected="true" aria-controls="irrigation-view">01 · Irrigation controls</button><button id="tab-network" role="tab" aria-selected="false" aria-controls="network-view">02 · Network &amp; data flow</button><button id="tab-farm" role="tab" aria-selected="false" aria-controls="farm-view">03 · Interactive 3D farm</button></div>
+<div class="panel" id="shared-controls" hidden><div class="controls"><label for="focus-field">Field</label><select id="focus-field"><option value="0">Field 1 · VLAN 10</option><option value="1">Field 2 · VLAN 20</option><option value="2">Field 3 · VLAN 30</option></select><label for="focus-zone">Zone</label><select id="focus-zone"><option value="0">A</option><option value="1">B</option></select><button id="quick-disconnect">Disconnect field</button><button id="wan" aria-pressed="false">Disconnect WAN</button></div><div class="quick"><label>20 cm <input id="quick20" type="range" min="0" max="100" step=".1"><output id="quick20v"></output></label><label>40 cm <input id="quick40" type="range" min="0" max="100" step=".1"><output id="quick40v"></output></label></div><p class="muted">Controls share the same six-zone model across all views. WAN loss does not stop local irrigation; field disconnection triggers the existing 12-second timeout.</p></div>
+<div id="irrigation-view" role="tabpanel" aria-labelledby="tab-irrigation"><main></main></div>
+<section class="panel" id="network-view" role="tabpanel" aria-labelledby="tab-network" hidden>
+<h2>Follow the data, from sensor to valve</h2><p>Change a moisture reading above and follow the modeled message through the Wi-Fi access point, VLAN switch, router and local edge broker. Blue represents telemetry; amber represents a returned valve command.</p>
+<svg id="net-svg" class="diagram" viewBox="0 0 760 340" role="img" aria-label="Modeled network path from ESP32 through access point, switch and router to edge server, and optional cloud">
+<defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#78968a"/></marker></defs>
+<path id="net-line" d="M85 124 H675" fill="none" stroke="#78968a" stroke-width="3" marker-end="url(#arr)"/><path id="return-line" d="M675 158 H85" fill="none" stroke="#bd9e6b" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+<path id="wan-line" d="M528 124 V54 H675" fill="none" stroke="#78968a" stroke-width="2" stroke-dasharray="6 5"/>
+<g fill="#fff" stroke="#a9c3b4"><rect x="14" y="97" width="142" height="54" rx="9"/><rect x="171" y="97" width="100" height="54" rx="9"/><rect x="286" y="97" width="110" height="54" rx="9"/><rect x="413" y="97" width="110" height="54" rx="9"/><rect x="540" y="97" width="207" height="54" rx="9"/><rect x="584" y="15" width="163" height="49" rx="9" stroke-dasharray="5 3"/></g>
+<g font-size="14" text-anchor="middle" font-weight="650"><text id="net-esp" x="85" y="118">ESP32-01</text><text id="net-ap" x="221" y="118">AP-01</text><text x="341" y="118">SW1</text><text x="468" y="118">R1</text><text x="643" y="118">EDGE-01</text><text x="665" y="35">Cloud (proposed)</text></g>
+<g font-size="11" text-anchor="middle"><text id="net-ip" x="85" y="135">192.168.10.10</text><text x="221" y="135">2.4 GHz Wi-Fi</text><text id="net-vlan" x="341" y="135">VLAN 10</text><text x="468" y="135">IPv4 routing</text><text x="643" y="135">192.168.10.194 · TCP 1883</text><text id="net-wan" x="665" y="51">WAN available</text></g>
+<g id="packet-group"><circle class="packet" r="6" cy="90" cx="85"><animate attributeName="cx" from="85" to="675" dur="2.8s" repeatCount="indefinite"/></circle><circle class="packet-return" r="6" cy="164" cx="675"><animate attributeName="cx" from="675" to="85" dur="2.8s" begin=".8s" repeatCount="indefinite"/></circle></g>
+<g font-size="12"><text x="20" y="198">1. Sample two probes</text><text x="20" y="218">2. Publish JSON telemetry</text><text x="290" y="198">3. Switch by VLAN</text><text x="290" y="218">4. Route &amp; check ACL</text><text x="540" y="198">5. Evaluate rule</text><text x="540" y="218">6. Return command</text></g><rect x="20" y="246" width="720" height="70" rx="10" fill="#e6efe7"/><text id="net-result" x="380" y="271" text-anchor="middle" font-weight="650" font-size="15">Telemetry forwarded (model)</text><text id="net-reason" x="380" y="294" text-anchor="middle" font-size="12">Local broker processes moisture readings</text></svg>
+<div class="stages"><div><strong>Sensor input</strong><span id="stage-input"></span></div><div><strong>Payload</strong><span>JSON · MQTT PUBLISH</span></div><div><strong>Network policy</strong><span id="stage-policy"></span></div><div><strong>Actuation</strong><span id="stage-command"></span></div></div>
+<div class="controls"><label for="packet-test">Inspect packet type</label><select id="packet-test"><option value="mqtt">Field → edge · MQTT 1883</option><option value="icmp">Field → edge · ICMP echo</option><option value="cross">Field → another field · ICMP</option><option value="mgmt">Field → management PC · ICMP</option></select><button id="send-test">Evaluate packet</button></div><pre id="packet-inspect" aria-live="polite"></pre><h3>Example MQTT message</h3><pre id="mqtt-payload"></pre><p class="notice muted">Packet paths, ACL outcomes and MQTT messages are illustrative models based on the saved Cisco design, not real packet captures. An ACL permitting port 1883 does not establish that a broker is running.</p>
+</section>
+<section class="panel" id="farm-view" role="tabpanel" aria-labelledby="tab-farm" hidden>
+<h2>Explore the farm in 3D</h2><p>Drag the farm to orbit, scroll to zoom, and adjust the shared sensor controls. Blue water droplets indicate modeled open valves. The farm is a schematic, not a surveyed site.</p>
+<div class="farm-wrap"><canvas id="farm-canvas" aria-label="Interactive 3D schematic of three fields, each with two irrigation zones, sensors, valves and access points"></canvas><div class="farm-overlay">DRAG TO ORBIT · SCROLL TO ZOOM</div></div>
+<div class="controls"><button id="orbit-left" aria-label="Rotate farm left">Rotate left</button><button id="orbit-right" aria-label="Rotate farm right">Rotate right</button><button id="farm-reset">Reset view</button><button id="zoom-in">Zoom +</button><button id="zoom-out">Zoom −</button></div>
+<div class="legend"><span><i class="dot" style="background:#228a51"></i>Crop rows</span><span><i class="dot" style="background:#1689cf"></i>Water flow / open valve</span><span><i class="dot" style="background:#d59b42"></i>Sensor station</span><span><i class="dot" style="background:#526e83"></i>Network device / pipe</span></div><div id="farm-status" class="metrics"></div><p class="muted">Two zones per field; each has a paired 20 cm and 40 cm virtual reading. One ESP32 and one access point per field. Water flow is an animation of valve state, not a hydraulic calculation.</p>
+</section><footer><b>VALVE EVENTS　/　LATEST FIRST</b><div id="log"></div></footer>
 <details open><summary>How decisions work</summary>Camp replay pauses at a cold start. It uses the reported means at both depths. Reference states are transcribed from earlier project notes and have not been independently reverified. Field 3A starts closed here because its 31.5% mean falls in the hold band. Each zone uses the mean of its 20 cm and 40 cm probes. At 30% or below it opens. At 45% or above it closes. Between thresholds it keeps its prior state. Rain closes all reporting zones. Disconnect a field to test the 12-second telemetry timeout. After 60 seconds of continuous watering the valve locks until the mean reaches 45% with rain hold off. These are illustrative settings. Slider values are synthetic and stay fixed until changed.</details>
 <script>
 const $=id=>document.getElementById(id)
@@ -67,5 +92,95 @@ $('camp').onclick=()=>init(true)
 $('reset').onclick=()=>init(false)
 $('rain').onclick=()=>{rain=!rain;$('rain').setAttribute('aria-pressed',String(rain));draw()}
 document.addEventListener('input',draw)
-init();setInterval(()=>{if(playing){t++;draw()}},1000)
+
+let activeView="irrigation", focusField=0,focusZone=0,wanUp=true;
+const baseDraw=draw;
+draw=function(){baseDraw();refreshViews()};
+const fieldIP=i=>"192.168.10."+(10+64*i);
+function chooseView(v){
+ activeView=v;
+ for(const name of ["irrigation","network","farm"]){$("tab-"+name).setAttribute("aria-selected",String(name===v));$(name+"-view").hidden=name!==v}
+ $("shared-controls").hidden=v==="irrigation";refreshViews();
+}
+for(const v of ["irrigation","network","farm"]) $("tab-"+v).onclick=()=>chooseView(v);
+$("focus-field").onchange=e=>{focusField=+e.target.value;refreshViews()};
+$("focus-zone").onchange=e=>{focusZone=+e.target.value;refreshViews()};
+for(const d of [0,1]){let el=$(d?"quick40":"quick20");el.oninput=e=>{$("p"+(focusField*2+focusZone)+d).value=e.target.value;draw()}}
+$("quick-disconnect").onclick=()=>{$("b"+focusField).click()};
+$("wan").onclick=()=>{wanUp=!wanUp;$("wan").setAttribute("aria-pressed",String(!wanUp));refreshViews()};
+const oldReset=$("reset").onclick;$("reset").onclick=()=>{wanUp=true;$("wan").setAttribute("aria-pressed","false");oldReset()};
+function evaluatePacket(){
+ let kind=$("packet-test").value, off=!!offline[focusField], dst=kind==="cross"?fieldIP((focusField+1)%3):kind==="mgmt"?"192.168.10.226":"192.168.10.194";
+ let allow=!off&&(kind==="mqtt"||kind==="icmp");
+ $("packet-inspect").textContent="MODEL — NOT A CAPTURE\nSRC "+fieldIP(focusField)+"  →  DST "+dst+"\nVLAN "+(focusField+1)*10+" | "+(kind==="mqtt"?"TCP destination 1883 / MQTT":"ICMP echo request")+"\n"+(off?"STOP: field disconnected before AP":allow?"ALLOW: ACL_FIELD"+(focusField+1)+"_IN → routed edge LAN":"DENY: ACL_FIELD"+(focusField+1)+"_IN → isolated destination")+"\n"+(allow?"Path: ESP32 → AP → SW1 → R1 → EDGE-01":"No delivery to destination");
+}
+$("send-test").onclick=evaluatePacket;$("packet-test").onchange=evaluatePacket;
+function refreshViews(){
+ if(!zones.length)return;
+ let k=focusField*2+focusZone,z=zones[k],a=+$("p"+k+"0").value,b=+$("p"+k+"1").value,avg=(a+b)/2,off=!!offline[focusField];
+ for(const [id,v] of [["quick20",a],["quick40",b]]){$(id).value=v;$(id).disabled=off;$(id+"v").textContent=v.toFixed(1)+"%"}
+ $("quick-disconnect").textContent=off?"Reconnect field":"Disconnect field";$("wan").textContent=wanUp?"Disconnect WAN":"Restore WAN";
+ $("net-esp").textContent="ESP32-0"+(focusField+1);$("net-ap").textContent="AP-0"+(focusField+1);$("net-ip").textContent=fieldIP(focusField);$("net-vlan").textContent="VLAN "+(focusField+1)*10;
+ $("net-wan").textContent=wanUp?"WAN available":"WAN offline";$("wan-line").setAttribute("stroke",wanUp?"#78968a":"#b95046");
+ $("packet-group").style.display=off||!playing?"none":"";
+ $("net-line").setAttribute("stroke",off?"#b95046":"#78968a");
+ $("net-result").textContent=off?"Field disconnected — no new telemetry":"Telemetry forwarded (model)";
+ $("net-reason").textContent=off?"Last data age: "+(t-z.last)+" s · valve "+(z.open?"OPEN":"CLOSED"):"Edge decision: "+(z.open?"OPEN":"CLOSED")+" · "+z.reason+(wanUp?"":" · local mode");
+ $("stage-input").textContent=a.toFixed(1)+"% / "+b.toFixed(1)+"% → "+avg.toFixed(1)+"%";
+ $("stage-policy").textContent=off?"No connectivity":"VLAN "+(focusField+1)*10+" → edge allowed";
+ $("stage-command").textContent=(z.open?"OPEN":"CLOSED")+" · "+z.reason;
+ const root="smart-irrigation/field"+(focusField+1)+"/";
+ const a0=focusField*2;
+ $("mqtt-payload").textContent=off?"No new message: field disconnected.\nLast modeled valve state: "+(z.open?"OPEN":"CLOSED"):
+ "PUBLISH "+root+"telemetry\n"+JSON.stringify({"zone-a":[+$("p"+a0+"0").value,+$("p"+a0+"1").value],"zone-b":[+$("p"+(a0+1)+"0").value,+$("p"+(a0+1)+"1").value],rain},null,2)+"\n\nMODELED COMMAND "+root+"cmd/zone-"+(focusZone?"b":"a")+"\n"+(z.open?"OPEN":"CLOSE")+"\n\nMODELED STATE "+root+"state/zone-"+(focusZone?"b":"a")+"\n"+(z.open?"OPEN":"CLOSED");
+ evaluatePacket();
+ $("farm-status").innerHTML=zones.map(v=>'<div class="metric"><small>'+v.name+'</small><strong style="color:'+(v.open?'#087cb7':'#526e83')+'">'+(v.open?'OPEN':'CLOSED')+'</strong><span class="muted">'+((+$("p"+v.k+"0").value+ +$("p"+v.k+"1").value)/2).toFixed(1)+'% · '+v.reason+'</span></div>').join("");
+}
+const canvas=$("farm-canvas"),ctx=canvas.getContext("2d");
+let angle=-.57,tilt=.76,zoom=1,drag=null;
+canvas.addEventListener("pointerdown",e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener("pointermove",e=>{if(drag){angle+=(e.clientX-drag[0])*.009;tilt=Math.max(.35,Math.min(1.2,tilt+(e.clientY-drag[1])*.006));drag=[e.clientX,e.clientY]}});
+for(const ev of ["pointerup","pointercancel","lostpointercapture"])canvas.addEventListener(ev,()=>drag=null);
+canvas.addEventListener("wheel",e=>{e.preventDefault();zoom=Math.max(.6,Math.min(1.8,zoom*Math.exp(-e.deltaY*.001)))},{passive:false});
+$("orbit-left").onclick=()=>angle-=.3;$("orbit-right").onclick=()=>angle+=.3;
+$("farm-reset").onclick=()=>{angle=-.57;tilt=.76;zoom=1};$("zoom-in").onclick=()=>zoom=Math.min(1.8,zoom*1.15);$("zoom-out").onclick=()=>zoom=Math.max(.6,zoom/1.15);
+function renderFarm(ms){
+ requestAnimationFrame(renderFarm);
+ if(activeView!=="farm"||!ctx)return;
+ let w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
+ let dpr=Math.min(devicePixelRatio||1,2);if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)}
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+ let s=Math.min(w/37,h/25)*zoom,ca=Math.cos(angle),sa=Math.sin(angle),ct=Math.cos(tilt),st=Math.sin(tilt);
+ const rot=(x,z)=>[x*ca-z*sa,x*sa+z*ca];
+ const project=(x,y,z)=>{let [u,v]=rot(x,z);return [w/2+u*s,h*.53+(v*st-y*ct)*s]};
+ let shapes=[];
+ const poly=(pts,fill,stroke)=>{let depth=pts.reduce((sum,p)=>sum+rot(p[0],p[2])[1]+p[1]*.1,0)/pts.length;shapes.push({depth,run:()=>{ctx.beginPath();pts.forEach((p,i)=>{let q=project(...p);i?ctx.lineTo(...q):ctx.moveTo(...q)});ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=.7;ctx.stroke()}}})};
+ const line=(a,b,color,width=2)=>{let depth=(rot(a[0],a[2])[1]+rot(b[0],b[2])[1])/2;shapes.push({depth,run:()=>{ctx.beginPath();ctx.moveTo(...project(...a));ctx.lineTo(...project(...b));ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap="round";ctx.stroke()}})};
+ const box=(x,y,z,dx,dy,dz,col)=>{let p=[[x,y,z],[x+dx,y,z],[x+dx,y,z+dz],[x,y,z+dz],[x,y+dy,z],[x+dx,y+dy,z],[x+dx,y+dy,z+dz],[x,y+dy,z+dz]];for(const face of [[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7],[4,5,6,7]])poly(face.map(i=>p[i]),col,"#00000020")};
+ const label=(x,y,z,txt,col="#173d34")=>{let q=project(x,y,z);shapes.push({depth:999,run:()=>{ctx.font="600 "+Math.max(10,Math.min(14,s*.65))+"px system-ui";ctx.textAlign="center";let tw=ctx.measureText(txt).width;ctx.fillStyle="#fffffff0";ctx.fillRect(q[0]-tw/2-5,q[1]-15,tw+10,19);ctx.fillStyle=col;ctx.fillText(txt,q[0],q[1]-1)}})};
+ poly([[-18,-.2,-10],[18,-.2,-10],[18,-.2,11],[-18,-.2,11]],"#a8bd88");
+ for(let i=0;i<3;i++){
+ let x=-15+i*10.5;
+ box(x-.3,-.13,-5.4,9.5,.12,13.1,"#d0bd94");
+ for(let j=0;j<2;j++){
+ let z=-5+j*6.5,k=i*2+j,v=zones[k];if(!v)continue;
+ let avg=(+$("p"+k+"0").value+ +$("p"+k+"1").value)/2;
+ let soil=avg>=45?"#79543e":avg<=30?"#c89b62":"#a57b50";
+ poly([[x,0,z],[x+8.8,0,z],[x+8.8,0,z+5.9],[x,0,z+5.9]],soil,i===focusField&&j===focusZone?"#ffe492":"#9a7855");
+ for(let row=0;row<5;row++){let zz=z+.65+row*1.05;line([x+.55,.08,zz],[x+8.2,.08,zz],"#586d50",Math.max(1,s*.12));for(let col=0;col<7;col++){let xx=x+.8+col*1.1;box(xx,0,zz-.15,.34,.48,.34,"#268747");}}
+ line([x+.32,.12,z+.15],[x+.32,.12,z+5.6],v.open?"#1689cf":"#526e83",Math.max(2,s*.2));
+ box(x+.15,.1,z+.1,.55,.38,.55,v.open?"#1689cf":"#526e83");
+ box(x+7.4,0,z+4.7,.22,.95,.22,"#d59b42");box(x+7.85,0,z+4.7,.22,.64,.22,"#d59b42");
+ label(x+4.4,.7,z+.45,"F"+(i+1)+" · "+(j?"B":"A")+" · "+(v.open?"OPEN":"CLOSED"),v.open?"#087cb7":"#173d34");
+ if(v.open)for(let p=0;p<10;p++){let q=((playing?ms*.00045:t*.4)+p/10)%1,xx=x+.5+q*7.5,zz=z+.5+(p%5)*1.05;let a=project(xx,.35,zz);shapes.push({depth:rot(xx,zz)[1]+.1,run:()=>{ctx.fillStyle="#48c5ff";ctx.beginPath();ctx.arc(a[0],a[1],Math.max(2,s*.11),0,Math.PI*2);ctx.fill()}})}
+ }
+ box(x+3,0,-7.1,1.4,.65,1.1,"#496b83");box(x+4.9,0,-7.2,.22,2.3,.22,"#647b87");box(x+4.5,2.3,-7.5,1,.4,.85,offline[i]?"#b95046":"#647b87");label(x+4.4,3,-7.2,"AP-"+(i+1)+" / ESP32");
+ line([x+4,0,-7.3],[x+4,0,-8.7],offline[i]?"#b95046":"#526e83",2);
+ line([x+4,0,-8.7],[0,0,-8.7],"#526e83",2);
+ }
+ box(-2,0,-10,4,1.7,1.8,"#526e83");label(0,2.3,-9,"EDGE-01 / R1 / SW1");
+ shapes.sort((a,b)=>a.depth-b.depth).forEach(o=>o.run());
+}
+init();requestAnimationFrame(renderFarm);setInterval(()=>{if(playing){t++;draw()}},1000)
+
 </script></html>
