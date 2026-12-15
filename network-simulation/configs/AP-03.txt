@@ -1,0 +1,4 @@
+# SSID       : SoilSense_Field_3
+# Security   : WPA2-PSK
+# Passphrase : CHANGE_ME
+# Channel    : 11

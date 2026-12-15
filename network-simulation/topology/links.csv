@@ -1,0 +1,11 @@
+<PARSED TEXT FOR SHEET: 1 / 1 TABS
+TAB NAME: links.csv>
+index,device_a,port_a,device_b,port_b
+0,R1,Gi0/0,SW1,Gi0/1
+1,R1,Gi0/1,EDGE-01,Fa0
+2,R1,Gi0/2,ISP1,Gi0/0
+3,ISP1,Gi0/1,AWS-IoT-SIM,Fa0
+4,SW1,Fa0/1,AP-01,Port 0
+5,SW1,Fa0/2,AP-02,Port 0
+6,SW1,Fa0/3,AP-03,Port 0
+7,SW1,Fa0/10,MGMT-PC,Fa0

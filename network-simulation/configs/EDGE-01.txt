@@ -1,0 +1,4 @@
+# IP Address : 192.168.10.194
+# Subnet Mask: 255.255.255.224
+# Default GW : 192.168.10.193
+# HTTP Page : index.html SoilSense EDGE-01 placeholder dashboard. Conceptual only: Mosquitto broker, irrigation decision engine and dashboard are NOT executed in Packet Tracer.

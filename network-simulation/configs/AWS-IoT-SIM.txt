@@ -1,0 +1,4 @@
+# IP Address : 198.51.100.10
+# Subnet Mask: 255.255.255.0
+# Default GW : 198.51.100.1
+# HTTP Page : index.html Simulated AWS IoT Core endpoint placeholder. No AWS service runs here.

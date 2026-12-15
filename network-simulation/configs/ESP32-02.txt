@@ -1,0 +1,5 @@
+# IP Address : 192.168.10.74
+# Subnet Mask: 255.255.255.192
+# Default GW : 192.168.10.65
+# SSID       : SoilSense_Field_2
+# Passphrase : CHANGE_ME

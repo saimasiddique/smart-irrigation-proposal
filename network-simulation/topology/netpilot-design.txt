@@ -1,0 +1,31 @@
+# design_id=3d72ec11-ef8f-4aab-98cc-25e7c376def6 revision=1 name=SoilSense_APIE_Network_v1 view=full
+# for_pkt_export=true has_configs=true
+# description="SoilSense local-first IoT irrigation network: 3 fields, edge LAN, mgmt VLAN, simulated WAN/cloud."
+[nodes]
+R1 router Core-Router model="2911"
+SW1 switch Core-Router model=2960-24TT
+AP-01 access_point "Field 1" model=AccessPoint-PT
+AP-02 access_point "Field 2" model=AccessPoint-PT
+AP-03 access_point "Field 3" model=AccessPoint-PT
+ESP32-01 laptop "Field 1" wireless=true
+ESP32-02 laptop "Field 2" wireless=true
+ESP32-03 laptop "Field 3" wireless=true
+EDGE-01 server "Edge LAN"
+MGMT-PC host Management
+ISP1 router "Simulated Internet" model="2911"
+AWS-IoT-SIM server "Simulated Cloud"
+[links]
+R1:GigabitEthernet0/0 SW1:GigabitEthernet0/1
+R1:GigabitEthernet0/1 192.168.10.193 EDGE-01:FastEthernet0 192.168.10.194 /27 edge-lan
+R1:GigabitEthernet0/2 203.0.113.1 ISP1:GigabitEthernet0/0 203.0.113.2 /30 wan
+ISP1:GigabitEthernet0/1 198.51.100.1 AWS-IoT-SIM:FastEthernet0 198.51.100.10 /24 cloud-lan
+SW1:FastEthernet0/1 AP-01:"Port 0"
+SW1:FastEthernet0/2 AP-02:"Port 0"
+SW1:FastEthernet0/3 AP-03:"Port 0"
+SW1:FastEthernet0/10 MGMT-PC:FastEthernet0
+[subnets]
+FIELD_1 192.168.10.0/26
+FIELD_2 192.168.10.64/26
+FIELD_3 192.168.10.128/26
+MANAGEMENT 192.168.10.224/28
+end
