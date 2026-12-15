@@ -1,0 +1,274 @@
+{
+  "version": 1,
+  "author": "FLUSion follow-up simulation",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "left": 0,
+      "top": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "p1",
+      "left": -235,
+      "top": -100,
+      "attrs": {
+        "value": "225"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "p2",
+      "left": -235,
+      "top": 19,
+      "attrs": {
+        "value": "287"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "p3",
+      "left": -235,
+      "top": 138,
+      "attrs": {
+        "value": "665"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "p4",
+      "left": -235,
+      "top": 257,
+      "attrs": {
+        "value": "692"
+      }
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay0",
+      "left": 300,
+      "top": 0,
+      "attrs": {
+        "transistor": "pnp"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led0",
+      "left": 600,
+      "top": 0,
+      "attrs": {
+        "color": "green"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "res0",
+      "left": 475,
+      "top": 50,
+      "attrs": {
+        "value": "200"
+      }
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay1",
+      "left": 300,
+      "top": 165,
+      "attrs": {
+        "transistor": "pnp"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "left": 600,
+      "top": 165,
+      "attrs": {
+        "color": "blue"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "res1",
+      "left": 475,
+      "top": 215,
+      "attrs": {
+        "value": "200"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "p1:SIG",
+      "esp:34",
+      "green",
+      []
+    ],
+    [
+      "p1:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "p1:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "p2:SIG",
+      "esp:35",
+      "green",
+      []
+    ],
+    [
+      "p2:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "p2:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "p3:SIG",
+      "esp:32",
+      "green",
+      []
+    ],
+    [
+      "p3:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "p3:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "p4:SIG",
+      "esp:33",
+      "green",
+      []
+    ],
+    [
+      "p4:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "p4:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "esp:26",
+      "relay0:IN",
+      "orange",
+      []
+    ],
+    [
+      "esp:5V",
+      "relay0:VCC",
+      "red",
+      []
+    ],
+    [
+      "esp:GND.2",
+      "relay0:GND",
+      "black",
+      []
+    ],
+    [
+      "esp:3V3",
+      "relay0:COM",
+      "red",
+      []
+    ],
+    [
+      "relay0:NO",
+      "res0:1",
+      "green",
+      []
+    ],
+    [
+      "res0:2",
+      "led0:A",
+      "green",
+      []
+    ],
+    [
+      "led0:C",
+      "esp:GND.3",
+      "black",
+      []
+    ],
+    [
+      "esp:27",
+      "relay1:IN",
+      "orange",
+      []
+    ],
+    [
+      "esp:5V",
+      "relay1:VCC",
+      "red",
+      []
+    ],
+    [
+      "esp:GND.2",
+      "relay1:GND",
+      "black",
+      []
+    ],
+    [
+      "esp:3V3",
+      "relay1:COM",
+      "red",
+      []
+    ],
+    [
+      "relay1:NO",
+      "res1:1",
+      "green",
+      []
+    ],
+    [
+      "res1:2",
+      "led1:A",
+      "green",
+      []
+    ],
+    [
+      "led1:C",
+      "esp:GND.3",
+      "black",
+      []
+    ],
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "purple",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "purple",
+      []
+    ]
+  ]
+}
