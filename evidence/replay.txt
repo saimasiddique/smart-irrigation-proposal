@@ -1,7 +1,0 @@
-Zone   Mean    Recorded  Cold     Previously open
-1A     25.0%   OPEN      OPEN     OPEN
-1B     66.3%   CLOSED    CLOSED   CLOSED
-2A      0.0%   OPEN      OPEN     OPEN
-2B      0.0%   OPEN      OPEN     OPEN
-3A     31.5%   OPEN      CLOSED   OPEN
-3B      0.0%   OPEN      OPEN     OPEN

@@ -1,7 +1,5 @@
-# Interpreting the replay
+# Camp observations
 
-The six means and valve indicators were transcribed from slide 1 of the team's FLUSion Wokwi MQTT proof of concept. Slide 2 documents message reception in the HiveMQ web client. The slides do not establish the precise controller thresholds, each probe value, prior valve states, network isolation or cloud execution.
+[camp.csv](camp.csv) retains the six reported virtual zone moisture means and valve indicators transcribed in the earlier project notes from the team's Wokwi MQTT proof-of-concept slides. The original slides are not included here; the transcription has not been independently reverified during this cleanup.
 
-Run `python edge/replay.py` from the project root. The reconstruction supplies the same mean at both depths because individual readings are unknown. A cold start reproduces five of six displayed states. At 31.5%, field 3A is inside the reconstructed 30–45% deadband. Starting it open gives the recorded outcome. That is one possible explanation, not evidence of which rule actually ran. Zero is valid in this virtual experiment and would require independent fault checks with physical sensors.
-
-The interactive page has a separate Camp replay button. This uses synthetic probe pairs set to each reported mean. It holds the observations beside the predictions and marks edited inputs. Reset restores the interactive example. Neither mode connects to real actuators.
+These observations concern simulated sensor values and relay indicators, not physical irrigation, network isolation, cloud execution or measured water savings. The original slides did not establish individual probe values or the precise controller thresholds. No reconstructed replay or synthetic test logs are retained as camp evidence.
