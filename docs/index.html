@@ -4,16 +4,24 @@
 *{box-sizing:border-box}body{margin:auto;max-width:1160px;padding:3vw;background:#f3f4ec;color:#153a32;font:15px/1.45 system-ui}header,nav,.row,label{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #aec3b8;padding-bottom:16px}b,small{letter-spacing:.09em;font-weight:650;font-size:12px}h1{font:normal clamp(32px,4vw,54px) Georgia;margin:16px 0 6px}button{background:#fff;color:inherit;border:1px solid #adbfb5;padding:10px 15px;border-radius:9px;cursor:pointer;font-weight:600}button[aria-pressed=true],#run{background:#12493e;color:white}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(295px,100%),1fr));gap:16px;margin:20px 0}article{padding:20px;background:white;border-radius:16px;border:1px solid #d0dbd4}h2{margin:0;font:26px Georgia}section{border-top:1px solid #d8dfd9;margin-top:15px;padding-top:15px}label{margin:10px auto;flex-wrap:nowrap;font-size:13px}input[type=range]{width:51%;accent-color:#168174}output{min-width:48px;text-align:right}em{font:600 12px system-ui;border-radius:14px;background:#efeee7;padding:5px 11px}.on{background:#b9f0df;color:#005a47}p,summary{color:#45645c}nav{margin-top:20px;justify-content:start}footer{background:#103f36;color:white;padding:18px;border-radius:14px}#log{font:13px/1.65 monospace;white-space:pre-wrap;margin-top:8px;color:#c3ecdb}summary{cursor:pointer;margin:18px 0}article button{font-size:12px;padding:6px 9px}strong{font-variant-numeric:tabular-nums}
 
 :root{color-scheme:light}body{max-width:1320px}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d59b42;outline-offset:3px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 12px}.tabs button[aria-selected=true]{background:#12493e;color:white}.panel{background:#fff;border:1px solid #d0dbd4;border-radius:16px;padding:clamp(12px,2vw,24px);margin:16px 0}.panel[hidden],main[hidden]{display:none!important}.panel h2{margin-bottom:8px}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}.metric{border:1px solid #d0dbd4;border-radius:10px;padding:12px}.metric strong{display:block;font-size:23px}.muted{color:#45645c;font-size:13px}.diagram{width:100%;height:auto;display:block;background:#f4f8f4;border-radius:12px}.diagram text{font-family:system-ui;fill:#173d34}.packet{fill:#087cb7;stroke:white;stroke-width:2}.packet-return{fill:#da8b19;stroke:white;stroke-width:2}.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}.stages div{padding:12px;border:1px solid #d0dbd4;border-radius:10px}.stages strong{display:block}pre{background:#103f36;color:#d5f6e8;padding:14px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 monospace}.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}select{font:inherit;padding:8px;border:1px solid #adbfb5;border-radius:8px;background:white;color:#153a32}.farm-wrap{position:relative;min-height:360px;border-radius:12px;background:linear-gradient(#deeff1,#e9f2df);overflow:hidden}.farm-wrap canvas{width:100%;height:clamp(360px,55vw,610px);display:block;touch-action:none;cursor:grab}.farm-wrap canvas:active{cursor:grabbing}.farm-overlay{position:absolute;top:12px;left:12px;pointer-events:none;background:#fffffff0;padding:8px 12px;border-radius:8px;font-size:12px}.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;margin-top:10px}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}.notice{border-left:3px solid #d59b42;padding-left:12px}.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px}.quick label{margin:0}.quick input{width:55%}button:disabled{opacity:.5;cursor:not-allowed}@media(prefers-reduced-motion:reduce){.packet,.packet-return{display:none}}
+
+header{position:sticky;top:0;background:#f3f4ecf5;z-index:10;padding:12px 0;backdrop-filter:blur(8px)}header .tabs{margin:0;flex-basis:100%;border-bottom:1px solid #c9d6cd;padding-bottom:8px}header .tabs button{flex:1;min-width:90px;border-radius:7px}.pt-tag{font-size:12px;background:#dcece2;padding:6px 10px;border-radius:6px;font-weight:700}.pt-toolbar{display:flex;gap:8px;flex-wrap:wrap;padding:10px;background:#e4ede7;border-radius:8px}.pt-toolbar label{margin:0;gap:5px}.pt-toolbar button{font-size:12px}.pt-work{display:grid;grid-template-columns:minmax(0,3fr) minmax(200px,1fr);gap:10px;margin-top:12px}.pt-work svg{width:100%;background:#f8faf8;border:1px solid #c7d4cb;border-radius:8px;background-image:radial-gradient(#d0dcd3 1px,transparent 1px);background-size:15px 15px}.pt-work aside{min-width:0}.pt-work pre{font-size:11px;min-height:100px;margin:6px 0}.pt-work h3{font-size:14px;margin:8px 0}.pt-node{cursor:pointer}.pt-node:hover rect,.pt-node:focus rect{stroke:#d59b42;stroke-width:3}.pt-table{overflow:auto;max-height:240px}.pt-table table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}.pt-table th,.pt-table td{padding:8px;border-bottom:1px solid #d0dbd4}.pt-table tbody tr{cursor:pointer}.pt-table tbody tr:hover{background:#e5eee8}.pt-table th{background:#e4ede7;position:sticky;top:0}@media(max-width:780px){.pt-work{grid-template-columns:1fr}header{position:static}.pt-toolbar label{flex-wrap:wrap}}
 </style>
-<header><b>SoilSense　/　FIELD LAB</b><small>OFFLINE SIMULATION　 ·　 NO HARDWARE</small></header>
+<header><b>SoilSense　/　FIELD LAB</b><small>OFFLINE SIMULATION　 ·　 NO HARDWARE</small><div class="tabs" role="tablist" aria-label="Simulation modes"><button id="tab-irrigation" role="tab" aria-selected="true" aria-controls="irrigation-view">Irrigation</button><button id="tab-network" role="tab" aria-selected="false" aria-controls="network-view">Network</button><button id="tab-data" role="tab" aria-selected="false" aria-controls="data-view">Data flow</button><button id="tab-farm" role="tab" aria-selected="false" aria-controls="farm-view">3D farm</button></div></header>
 <h1>Smart irrigation</h1><p>Interactive reference simulation inspired by APIE Camp #11. Synthetic inputs and illustrative control rules; no live hardware, network or cloud connection.</p>
 <div class="row"><span>Adjust moisture at both depths to see each valve respond.</span><strong id="stats"></strong></div>
 <nav><button id="run">Pause</button><button id="rain" aria-pressed="false">Rain hold</button><button id="camp" aria-pressed="false">Camp replay</button><button id="reset">Reset demo</button><span id="clock"></span></nav>
 
-<div class="tabs" role="tablist" aria-label="Simulation modes"><button id="tab-irrigation" role="tab" aria-selected="true" aria-controls="irrigation-view">01 · Irrigation controls</button><button id="tab-network" role="tab" aria-selected="false" aria-controls="network-view">02 · Network &amp; data flow</button><button id="tab-farm" role="tab" aria-selected="false" aria-controls="farm-view">03 · Interactive 3D farm</button></div>
+
 <div class="panel" id="shared-controls" hidden><div class="controls"><label for="focus-field">Field</label><select id="focus-field"><option value="0">Field 1 · VLAN 10</option><option value="1">Field 2 · VLAN 20</option><option value="2">Field 3 · VLAN 30</option></select><label for="focus-zone">Zone</label><select id="focus-zone"><option value="0">A</option><option value="1">B</option></select><button id="quick-disconnect">Disconnect field</button><button id="wan" aria-pressed="false">Disconnect WAN</button></div><div class="quick"><label>20 cm <input id="quick20" type="range" min="0" max="100" step=".1"><output id="quick20v"></output></label><label>40 cm <input id="quick40" type="range" min="0" max="100" step=".1"><output id="quick40v"></output></label></div><p class="muted">Controls share the same six-zone model across all views. WAN loss does not stop local irrigation; field disconnection triggers the existing 12-second timeout.</p></div>
 <div id="irrigation-view" role="tabpanel" aria-labelledby="tab-irrigation"><main></main></div>
-<section class="panel" id="network-view" role="tabpanel" aria-labelledby="tab-network" hidden>
+<section class="panel tracer" id="network-view" role="tabpanel" aria-labelledby="tab-network" hidden>
+<div class="row"><div><h2>Logical network workspace</h2><p class="muted">Packet Tracer-style educational model · Cisco IOS reference topology</p></div><span class="pt-tag">SIMULATION</span></div>
+<div class="pt-toolbar"><label>Source <select id="pt-src"></select></label><label>Destination <select id="pt-dst"></select></label><label>Protocol <select id="pt-proto"><option>ICMP</option><option>MQTT</option></select></label><button id="pt-add">＋ Add PDU</button><button id="pt-step">Capture / Forward</button><button id="pt-play">Auto capture</button><button id="pt-clear">Reset simulation</button></div>
+<div class="pt-work"><svg id="pt-map" viewBox="0 0 880 510" role="img" aria-label="Full Cisco-style network with three fields, edge LAN, management and simulated WAN"></svg><aside><h3>Device inspector</h3><pre id="pt-device">Select a device in the workspace.</pre><h3>PDU information</h3><pre id="pt-info" aria-live="polite">Add a PDU to begin.</pre></aside></div>
+<div class="row"><h3>Simulation event list</h3><span id="pt-state" class="muted">Ready</span></div><div class="pt-table"><table><thead><tr><th>#</th><th>From device</th><th>At device</th><th>Protocol</th><th>Event / result</th></tr></thead><tbody id="pt-events"></tbody></table></div>
+<p class="notice muted">This is a browser-based logical packet model, not Cisco Packet Tracer itself. PDU events are generated from simplified routing and ACL rules; no real frames, TCP sessions or captures are produced. MQTT denotes modeled application delivery, not an established broker session.</p>
+</section><section class="panel" id="data-view" role="tabpanel" aria-labelledby="tab-data" hidden>
 <h2>Follow the data, from sensor to valve</h2><p>Change a moisture reading above and follow the modeled message through the Wi-Fi access point, VLAN switch, router and local edge broker. Blue represents telemetry; amber represents a returned valve command.</p>
 <svg id="net-svg" class="diagram" viewBox="0 0 760 340" role="img" aria-label="Modeled network path from ESP32 through access point, switch and router to edge server, and optional cloud">
 <defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#78968a"/></marker></defs>
@@ -99,10 +107,10 @@ draw=function(){baseDraw();refreshViews()};
 const fieldIP=i=>"192.168.10."+(10+64*i);
 function chooseView(v){
  activeView=v;
- for(const name of ["irrigation","network","farm"]){$("tab-"+name).setAttribute("aria-selected",String(name===v));$(name+"-view").hidden=name!==v}
+ for(const name of ["irrigation","network","data","farm"]){$("tab-"+name).setAttribute("aria-selected",String(name===v));$(name+"-view").hidden=name!==v}
  $("shared-controls").hidden=v==="irrigation";refreshViews();
 }
-for(const v of ["irrigation","network","farm"]) $("tab-"+v).onclick=()=>chooseView(v);
+for(const v of ["irrigation","network","data","farm"]) $("tab-"+v).onclick=()=>chooseView(v);
 $("focus-field").onchange=e=>{focusField=+e.target.value;refreshViews()};
 $("focus-zone").onchange=e=>{focusZone=+e.target.value;refreshViews()};
 for(const d of [0,1]){let el=$(d?"quick40":"quick20");el.oninput=e=>{$("p"+(focusField*2+focusZone)+d).value=e.target.value;draw()}}
@@ -181,6 +189,58 @@ function renderFarm(ms){
  box(-2,0,-10,4,1.7,1.8,"#526e83");label(0,2.3,-9,"EDGE-01 / R1 / SW1");
  shapes.sort((a,b)=>a.depth-b.depth).forEach(o=>o.run());
 }
-init();requestAnimationFrame(renderFarm);setInterval(()=>{if(playing){t++;draw()}},1000)
+
+const ptNodes={
+ F1:[115,92,"ESP32-01","192.168.10.10/26","VLAN 10","Field 1"],F2:[115,250,"ESP32-02","192.168.10.74/26","VLAN 20","Field 2"],F3:[115,408,"ESP32-03","192.168.10.138/26","VLAN 30","Field 3"],
+ A1:[290,92,"AP-01","Wi-Fi 2.4 GHz","Channel 1","Field 1"],A2:[290,250,"AP-02","Wi-Fi 2.4 GHz","Channel 6","Field 2"],A3:[290,408,"AP-03","Wi-Fi 2.4 GHz","Channel 11","Field 3"],
+ SW:[455,250,"SW1","Cisco 2960","802.1Q trunk","Switch"],R:[620,250,"R1","Cisco 2911","IPv4 · ACL","Router"],E:[790,250,"EDGE-01","192.168.10.194/27","MQTT 1883","Server"],
+ M:[455,408,"MGMT-PC","192.168.10.226/28","VLAN 99","Management"],I:[620,92,"ISP1","203.0.113.2/30","Simulated WAN","Router"],C:[790,92,"AWS-IoT-SIM","198.51.100.10/24","Concept only","Cloud"]
+};
+const ptLinks=[["F1","A1","Wi-Fi"],["F2","A2","Wi-Fi"],["F3","A3","Wi-Fi"],["A1","SW","10"],["A2","SW","20"],["A3","SW","30"],["SW","R","Trunk"],["SW","M","99"],["R","E","Edge LAN"],["R","I","WAN"],["I","C","Cloud LAN"]];
+let ptQueue=[],ptHistory=[],ptTimer=null,ptCurrent=null;
+const ptSVG=$("pt-map");
+function ptDraw(){
+ let markup='<g font-family="system-ui" font-size="12" fill="#173d34">';
+ for(let [a,b,label] of ptLinks){let x=ptNodes[a],y=ptNodes[b],down=(a==="R"&&b==="I"&&!wanUp)||(a.startsWith("F")&&offline[+a[1]-1]);markup+='<line x1="'+x[0]+'" y1="'+x[1]+'" x2="'+y[0]+'" y2="'+y[1]+'" stroke="'+(down?"#b95046":"#658477")+'" stroke-width="2.5" '+(label==="Wi-Fi"?'stroke-dasharray="6 5"':'')+'/><text x="'+(x[0]+y[0])/2+'" y="'+((x[1]+y[1])/2-8)+'" text-anchor="middle" font-size="10">'+label+'</text>'}
+ for(let [id,n] of Object.entries(ptNodes)){let hit=ptCurrent&&ptCurrent.at===id;let color=hit?(ptCurrent.result.startsWith("DROP")?"#ffd7d2":"#c7e8ff"):(id==="R"||id==="SW"||id==="I"?"#dce9f6":id.startsWith("F")?"#d9efdf":"#fff");let symbol=id.startsWith("F")?"▣":id.startsWith("A")?"⌁":id==="R"||id==="I"?"⇄":id==="SW"?"⇆":id==="C"?"☁":"▤";
+ markup+='<g class="pt-node" tabindex="0" role="button" aria-label="Inspect '+n[2]+'" data-node="'+id+'"><rect x="'+(n[0]-65)+'" y="'+(n[1]-37)+'" width="130" height="74" rx="8" fill="'+color+'" stroke="#8aa99a"/><text x="'+n[0]+'" y="'+(n[1]-15)+'" font-size="18" text-anchor="middle">'+symbol+'</text><text x="'+n[0]+'" y="'+(n[1]+3)+'" font-weight="700" text-anchor="middle">'+n[2]+'</text><text x="'+n[0]+'" y="'+(n[1]+19)+'" font-size="10" text-anchor="middle">'+n[3]+'</text></g>';
+ }
+ if(ptCurrent){let n=ptNodes[ptCurrent.at];markup+='<g pointer-events="none"><rect x="'+(n[0]+42)+'" y="'+(n[1]-45)+'" width="26" height="18" rx="3" fill="'+(ptCurrent.result.startsWith("DROP")?"#b95046":"#087cb7")+'" stroke="white"/><path d="M'+(n[0]+43)+' '+(n[1]-44)+'l12 9 12 -9" fill="none" stroke="white" stroke-width="2"/></g>'}
+ ptSVG.innerHTML=markup+"</g>";
+ ptSVG.querySelectorAll("[data-node]").forEach(el=>{const inspect=()=>{let n=ptNodes[el.dataset.node];$("pt-device").textContent=n[2]+"\n"+n[3]+"\n"+n[4]+"\n"+n[5]+"\n\nReference configuration: network-simulation/configs/"};el.onclick=inspect;el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();inspect()}}});
+}
+for(let id of ["F1","F2","F3","M","E"]){let o=document.createElement("option");o.value=id;o.textContent=ptNodes[id][2];$("pt-src").appendChild(o)}
+for(let id of ["E","F1","F2","F3","M","C"]){let o=document.createElement("option");o.value=id;o.textContent=ptNodes[id][2];$("pt-dst").appendChild(o)}
+$("pt-dst").value="E";
+function ptBuild(){
+ if(ptTimer){clearInterval(ptTimer);ptTimer=null;$("pt-play").textContent="Auto capture"}
+ const src=$("pt-src").value,dst=$("pt-dst").value,proto=$("pt-proto").value;
+ ptQueue=[];ptCurrent=null;ptHistory=[];$("pt-events").innerHTML="";
+ const isField=id=>/^F[123]$/.test(id), down=id=>isField(id)&&!!offline[+id[1]-1];
+ const add=(from,at,result)=>ptQueue.push({from,at,result,src,dst,proto});
+ if(src===dst){add(src,src,"LOCAL — same endpoint");}
+ else if(down(src)){add(src,src,"DROP — field link disconnected");}
+ else {
+ let path=isField(src)?[src,"A"+src[1],"SW","R"]:src==="M"?["M","SW","R"]:["E","R"];
+ for(let i=0;i<path.length;i++)add(i?path[i-1]:src,path[i],i===0?"PDU created":path[i]==="SW"?"Frame forwarded; VLAN preserved":path[i]==="R"?"Route lookup and ingress ACL evaluation":"Wireless forwarding");
+ let permitted=proto==="MQTT"?isField(src)&&dst==="E":isField(src)?dst==="E":src==="M"?(dst==="E"||isField(dst)):false;
+ if(!permitted)add("R","R","DROP — no permitted rule in modeled policy");
+ else if(down(dst))add("R","R","DROP — destination field unavailable");
+ else {
+ const tail=isField(dst)?["SW","A"+dst[1],dst]:[dst];
+ let last="R";for(let n of tail){add(last,n,n===dst?"DELIVER — modeled "+(proto==="MQTT"?"telemetry":"echo request"):"Forward toward destination");last=n}
+ const reverse=[...path,...tail].reverse();
+ for(let i=1;i<reverse.length;i++)add(reverse[i-1],reverse[i],i===reverse.length-1?"SUCCESS — modeled "+(proto==="MQTT"?"valve command":"echo reply")+" received":"Return "+(proto==="MQTT"?"command on client session":"echo reply"));
+ }
+ }
+ $("pt-state").textContent=ptQueue.length+" events queued";$("pt-info").textContent="PDU queued. Capture / Forward advances one event.";ptDraw();
+}
+function ptInspect(e){$("pt-info").textContent="MODELED PDU\nProtocol: "+e.proto+"\nSource: "+ptNodes[e.src][3]+"\nDestination: "+ptNodes[e.dst][3]+"\nAt device: "+ptNodes[e.at][2]+"\n"+e.result}
+function ptStep(){if(!ptQueue.length){if(ptTimer){clearInterval(ptTimer);ptTimer=null;$("pt-play").textContent="Auto capture"}$("pt-state").textContent="Complete";return}
+ let e=ptQueue.shift();ptCurrent=e;ptHistory.push(e);let tr=document.createElement("tr");for(let v of [ptHistory.length,ptNodes[e.from][2],ptNodes[e.at][2],e.proto,e.result]){let td=document.createElement("td");td.textContent=v;tr.appendChild(td)}tr.onclick=()=>{ptCurrent=e;ptInspect(e);ptDraw()};$("pt-events").appendChild(tr);tr.scrollIntoView({block:"nearest"});ptInspect(e);ptDraw();$("pt-state").textContent=ptQueue.length?ptQueue.length+" events remaining":"Complete";if(!ptQueue.length&&ptTimer){clearInterval(ptTimer);ptTimer=null;$("pt-play").textContent="Auto capture"}}
+$("pt-add").onclick=ptBuild;$("pt-step").onclick=ptStep;$("pt-play").onclick=()=>{if(ptTimer){clearInterval(ptTimer);ptTimer=null;$("pt-play").textContent="Auto capture";return}if(!ptQueue.length)ptBuild();$("pt-play").textContent="Pause capture";ptTimer=setInterval(ptStep,750)};
+$("pt-clear").onclick=()=>{if(ptTimer)clearInterval(ptTimer);ptTimer=null;ptQueue=[];ptHistory=[];ptCurrent=null;$("pt-events").innerHTML="";$("pt-info").textContent="Add a PDU to begin.";$("pt-state").textContent="Ready";$("pt-play").textContent="Auto capture";ptDraw()};
+const priorRefresh=refreshViews;refreshViews=function(){priorRefresh();if(activeView==="network")ptDraw()};
+init();ptDraw();requestAnimationFrame(renderFarm);setInterval(()=>{if(playing){t++;draw()}},1000)
 
 </script></html>
