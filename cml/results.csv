@@ -1,0 +1,6 @@
+test,expected,observed,status
+field to edge ICMP,pass,,pending
+inter-field ICMP,blocked,,pending
+field to management,blocked,,pending
+edge TCP 1883,pass with listener,,pending
+MQTT return path,A OPEN and B CLOSE,,pending

@@ -1,0 +1,243 @@
+lab:
+  title: FLUSion - three field irrigation
+  description: Isolated IPv4 edge network. Alpine endpoints represent field controllers.
+  notes: See README.md for acceptance tests.
+  version: 0.2.2
+nodes:
+- id: n0
+  label: R1
+  node_definition: iosv
+  x: 0
+  y: -160
+  interfaces:
+  - id: i0
+    label: Loopback0
+    type: loopback
+  - id: i1
+    label: GigabitEthernet0/0
+    slot: 0
+    type: physical
+  - id: i2
+    label: GigabitEthernet0/1
+    slot: 1
+    type: physical
+  - id: i3
+    label: GigabitEthernet0/2
+    slot: 2
+    type: physical
+  - id: i4
+    label: GigabitEthernet0/3
+    slot: 3
+    type: physical
+  configuration: |-
+    hostname R1
+    no ip domain lookup
+    ip routing
+    interface GigabitEthernet0/1
+     no ip address
+     no shutdown
+    !
+    interface GigabitEthernet0/2
+     ip address 192.168.10.193 255.255.255.224
+     no shutdown
+    !
+    ip access-list extended FIELD1
+     permit tcp host 192.168.10.10 host 192.168.10.194 eq 1883
+     permit icmp host 192.168.10.10 host 192.168.10.194 echo
+     permit icmp host 192.168.10.10 host 192.168.10.1 echo
+     deny ip any any
+    !
+    interface GigabitEthernet0/1.10
+     encapsulation dot1Q 10
+     ip address 192.168.10.1 255.255.255.192
+     ip access-group FIELD1 in
+    !
+    ip access-list extended FIELD2
+     permit tcp host 192.168.10.74 host 192.168.10.194 eq 1883
+     permit icmp host 192.168.10.74 host 192.168.10.194 echo
+     permit icmp host 192.168.10.74 host 192.168.10.65 echo
+     deny ip any any
+    !
+    interface GigabitEthernet0/1.20
+     encapsulation dot1Q 20
+     ip address 192.168.10.65 255.255.255.192
+     ip access-group FIELD2 in
+    !
+    ip access-list extended FIELD3
+     permit tcp host 192.168.10.138 host 192.168.10.194 eq 1883
+     permit icmp host 192.168.10.138 host 192.168.10.194 echo
+     permit icmp host 192.168.10.138 host 192.168.10.129 echo
+     deny ip any any
+    !
+    interface GigabitEthernet0/1.30
+     encapsulation dot1Q 30
+     ip address 192.168.10.129 255.255.255.192
+     ip access-group FIELD3 in
+    !
+    interface GigabitEthernet0/1.99
+     encapsulation dot1Q 99
+     ip address 192.168.10.225 255.255.255.240
+    !
+    end
+  tags: []
+- id: n1
+  label: SW1
+  node_definition: iosvl2
+  x: 0
+  y: 0
+  interfaces:
+  - id: i0
+    label: Loopback0
+    type: loopback
+  - id: i1
+    label: GigabitEthernet0/0
+    slot: 0
+    type: physical
+  - id: i2
+    label: GigabitEthernet0/1
+    slot: 1
+    type: physical
+  - id: i3
+    label: GigabitEthernet0/2
+    slot: 2
+    type: physical
+  - id: i4
+    label: GigabitEthernet0/3
+    slot: 3
+    type: physical
+  configuration: |-
+    hostname SW1
+    no ip domain lookup
+    vlan 10
+     name FIELD1
+    vlan 20
+     name FIELD2
+    vlan 30
+     name FIELD3
+    vlan 99
+     name MANAGEMENT
+    interface Vlan99
+     ip address 192.168.10.226 255.255.255.240
+     no shutdown
+    ip default-gateway 192.168.10.225
+    interface GigabitEthernet0/0
+     switchport trunk encapsulation dot1q
+     switchport mode trunk
+     switchport trunk allowed vlan 10,20,30,99
+     no shutdown
+    !
+    interface GigabitEthernet0/1
+     switchport mode access
+     switchport access vlan 10
+     spanning-tree portfast
+     no shutdown
+    !
+    interface GigabitEthernet0/2
+     switchport mode access
+     switchport access vlan 20
+     spanning-tree portfast
+     no shutdown
+    !
+    interface GigabitEthernet0/3
+     switchport mode access
+     switchport access vlan 30
+     spanning-tree portfast
+     no shutdown
+    !
+    end
+  tags: []
+- id: n2
+  label: EDGE-01
+  node_definition: alpine
+  x: 260
+  y: -160
+  interfaces:
+  - id: i0
+    label: eth0
+    slot: 0
+    type: physical
+  configuration: |-
+    #!/bin/sh
+    hostname EDGE-01
+    ip link set eth0 up
+    ip addr replace 192.168.10.194/27 dev eth0
+    ip route replace default via 192.168.10.193
+  tags: []
+- id: n3
+  label: FIELD1
+  node_definition: alpine
+  x: -230
+  y: 170
+  interfaces:
+  - id: i0
+    label: eth0
+    slot: 0
+    type: physical
+  configuration: |-
+    #!/bin/sh
+    hostname FIELD1
+    ip link set eth0 up
+    ip addr replace 192.168.10.10/26 dev eth0
+    ip route replace default via 192.168.10.1
+  tags: []
+- id: n4
+  label: FIELD2
+  node_definition: alpine
+  x: 0
+  y: 170
+  interfaces:
+  - id: i0
+    label: eth0
+    slot: 0
+    type: physical
+  configuration: |-
+    #!/bin/sh
+    hostname FIELD2
+    ip link set eth0 up
+    ip addr replace 192.168.10.74/26 dev eth0
+    ip route replace default via 192.168.10.65
+  tags: []
+- id: n5
+  label: FIELD3
+  node_definition: alpine
+  x: 230
+  y: 170
+  interfaces:
+  - id: i0
+    label: eth0
+    slot: 0
+    type: physical
+  configuration: |-
+    #!/bin/sh
+    hostname FIELD3
+    ip link set eth0 up
+    ip addr replace 192.168.10.138/26 dev eth0
+    ip route replace default via 192.168.10.129
+  tags: []
+links:
+- id: l0
+  n1: n0
+  i1: i2
+  n2: n1
+  i2: i1
+- id: l1
+  n1: n0
+  i1: i3
+  n2: n2
+  i2: i0
+- id: l2
+  n1: n1
+  i1: i2
+  n2: n3
+  i2: i0
+- id: l3
+  n1: n1
+  i1: i3
+  n2: n4
+  i2: i0
+- id: l4
+  n1: n1
+  i1: i4
+  n2: n5
+  i2: i0
+annotations: []
