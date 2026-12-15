@@ -22,3 +22,7 @@ Three field VLANs (10, 20, 30), a management VLAN (99), and a separate routed ed
 Use the linked Wokwi project for the embedded simulation. For the network, follow the [Cisco reconstruction instructions](network-simulation/README.md), replacing lab credential placeholders before applying IOS commands. The Wokwi and network models are separate; end-to-end integration is not established.
 
 The Cisco configuration files are provided for reproduction and inspection, not as evidence of a completed packet-tracing experiment. No Packet Tracer export, live cloud deployment, physical irrigation tests or measured water savings are claimed. The original camp work and later reference configurations are distinguished deliberately.
+
+## Interactive web demonstration
+
+[HTML simulator source](docs/index.html) — optional post-camp browser demonstration using synthetic inputs and illustrative thresholds. It is not evidence of a live deployment. GitHub Pages publishing has not yet been enabled.
