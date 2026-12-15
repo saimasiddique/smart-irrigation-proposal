@@ -1,0 +1,7 @@
+field,zone,mean_pct,observed
+1,a,25.0,OPEN
+1,b,66.3,CLOSED
+2,a,0.0,OPEN
+2,b,0.0,OPEN
+3,a,31.5,OPEN
+3,b,0.0,OPEN
