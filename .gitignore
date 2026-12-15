@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.env*
+*.pem
+*.key
+*.p12
+*.pcap*
+*.log
+private/
+.DS_Store
